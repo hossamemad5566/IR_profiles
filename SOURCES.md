@@ -1,25 +1,25 @@
 # Where the IR codes come from
 
-Updated 2026-12-14. Every imported profile names its source in `source` and
+Updated 2026-12-14 (Flipper-IRDB added at 13:00 UTC). Every imported profile names its source in `source` and
 is marked `"verified": false` until someone tests it on a real device.
 
 The owner asked for every profile that can be found, whatever the licence.
 So the database below includes data whose licence comes with conditions; they
 are listed under "What each licence asks of you".
 
-## Counts (3,276 profiles)
+## Counts (8,268 profiles)
 
 | Type | Profiles | From |
 |---|---|---|
-| ac | 434 | SmartIR 405 (`table`), IRremoteESP8266 29 (`irac`) |
-| tv | 203 | irdb 164, SmartIR 37, Flipper-IRDB 2 |
-| audio | 799 | irdb 782, SmartIR 17 |
-| video (DVD, Blu-ray, VCR) | 322 | irdb |
-| settop (satellite, cable, media boxes) | 161 | irdb 160, SmartIR 1 |
-| projector | 64 | irdb |
-| light | 26 | irdb |
-| fan | 15 | SmartIR |
-| other | 1,252 | irdb (remotes whose device type irdb doesn't name, mostly old LIRC imports, plus switchers, processors and the like) |
+| ac | 616 | SmartIR 405 (`table`), Flipper-IRDB 182 (`table`), IRremoteESP8266 29 (`irac`) |
+| tv | 748 | Flipper-IRDB 547, irdb 164, SmartIR 37 |
+| audio | 1,358 | irdb 782, Flipper-IRDB 559, SmartIR 17 |
+| video (DVD, Blu-ray, VCR) | 605 | irdb 322, Flipper-IRDB 283 |
+| settop (satellite, cable, media boxes) | 410 | Flipper-IRDB 249, irdb 160, SmartIR 1 |
+| projector | 214 | Flipper-IRDB 150, irdb 64 |
+| light | 196 | Flipper-IRDB 170, irdb 26 |
+| fan | 178 | Flipper-IRDB 163, SmartIR 15 |
+| other | 3,943 | Flipper-IRDB 2,691, irdb 1,252 (remotes whose device type the source doesn't name, plus heaters, purifiers, toys, cameras, switchers and the like) |
 
 ## Sources
 
@@ -28,7 +28,7 @@ are listed under "What each licence asks of you".
 | [IRremoteESP8266](https://github.com/crankyoldgit/IRremoteESP8266) v2.9.0 | The firmware library. 29 `irac` A/C profiles that only name a protocol and model. | LGPL-2.1 |
 | [SmartIR](https://github.com/smartHomeHub/SmartIR) | Every code file listed in its docs: 421 climate, 57 media player, 22 fan. | MIT (`LICENSES/SmartIR-MIT.txt`) |
 | [irdb](https://github.com/probonopd/irdb) (probonopd) | All 3,206 CSV files in `codes/`; 2,770 gave at least one usable button. | Custom (`LICENSES/irdb-LICENSE.md`) |
-| [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB) | Only the Samsung and LG TV files (see Limits). | CC0-1.0 (`LICENSES/Flipper-IRDB-CC0-1.0.txt`) |
+| [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB) (owner's fork `hossamemad5566/Flipper-IRDB`, commit 677dcea, 2026-12-08) | Every `.ir` file except `_Converted_/CSV` (see below): 5,826 files, 4,994 kept as new profiles. | CC0-1.0 (`LICENSES/Flipper-IRDB-CC0-1.0.txt`) |
 
 ## What each licence asks of you
 
@@ -71,6 +71,46 @@ Button names were mapped to the standard names in FORMAT.md section 3
 (`KEY_VOLUMEUP` and `VOL+` both become `vol_up`); anything else keeps its
 own name in lower case.
 
+## How Flipper-IRDB files were converted
+
+`scripts/ir_profiles/grc_ir.py flipper-tree <clone> --out profiles` does it all.
+
+- Device type comes from the top folder (`TVs` to `tv`, `ACs` to `ac`,
+  `SoundBars`/`Speakers`/receivers to `audio`, `Blu-Ray`/`DVD_Players`/`VCR`
+  to `video`, cable/streaming/DVB-T boxes to `settop`, `LED_Lighting` to
+  `light`, `Fans` to `fan`, `Projectors` to `projector`; heaters, purifiers,
+  toys, cameras and the rest to `other`). In `_Converted_/IR_Plus` and
+  `_Converted_/Pronto` the type is guessed from the file name (`SAT`, `DVD`,
+  `TV`...), so most of those land in `other`.
+- Brand comes from the brand folder. A brand that already exists keeps its
+  existing spelling (so `GREE` files go under `Gree`).
+- Parsed signals: NEC, NECext, Samsung32, SIRC/15/20, RC5, RC5X, RC6 and
+  Kaseikyo (as IRremoteESP8266 `PANASONIC` 48-bit) become `protocol` signals.
+  NEC42, Pioneer and RCA are generated as microsecond raw signals, the same
+  way as for irdb (Aiwa, Pioneer and RCA definitions).
+- Raw signals: decoded to NEC, SAMSUNG or SONY when the timings match, else
+  stored as Broadlink raw with the file's carrier frequency.
+- A/C files: keys named like `Cool_23`, `Heat_30`, `Dry`/`Dh`, `Auto` become
+  `table` entries (`cool|-|-|23`), `Off`/`On` become `ac.off`/`ac.on`, and
+  everything else (`TEMP+`, `Mode`, `Swing`...) goes in `buttons`. 34 A/C files
+  have such state keys; the other 148 have plain keys only, so their table is
+  empty and the app should show their `buttons`.
+- Keys with the same name but different codes (universal files list many
+  power codes) are kept as `power`, `power_2`, `power_3`...
+- Duplicates: a Flipper file whose codes are all already in a profile of the
+  same brand (from any source, or an earlier Flipper file) is not added. That
+  profile gets the file in its `also_in` list instead (CC0 attribution).
+  831 files were folded in this way. Raw codes only count as equal when
+  they match exactly, so a few near-duplicates remain.
+- Profile ids: `<type>-<brand>-f<n>`, where `n` is the file's position in the
+  import order (main folders, then `_Converted_/Other`, `IR_Plus`, `Pronto`).
+  Re-running on a newer clone may renumber them.
+- Skipped: 19 single signals with broken data, 1 file with no usable signal.
+- `_Converted_/CSV` (3,175 files) is left out on purpose: it is irdb
+  re-written with every row stored as NECext, so its RC5, Sony, JVC and other
+  rows carry the wrong protocol. irdb is already imported directly, from the
+  original files.
+
 ## Left out
 
 - 13 SmartIR climate sets for the Xiaomi controller: their codes use Xiaomi's
@@ -85,9 +125,6 @@ own name in lower case.
 ## Limits
 
 - Nothing here is tested on a real device yet.
-- **Flipper-IRDB:** only 2 files. Attaching that repo to this session was
-  blocked, and single files can't be listed without it. Running
-  `scripts/ir_profiles/grc_ir.py flipper` on a local clone adds the rest.
 - **LIRC remotes database:** its host isn't reachable from this session.
   Part of it is in anyway: irdb imported many LIRC files (the
   `Unknown <remote>` models).

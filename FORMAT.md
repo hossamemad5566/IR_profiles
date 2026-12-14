@@ -59,6 +59,7 @@ Rules that keep it small enough for an ESP8266:
 | `source` | yes | Where the codes came from. `name` is `SmartIR`, `irdb`, `Flipper-IRDB`, `IRremoteESP8266`, or `learned`. `license` is the SPDX id of the source data (`LicenseRef-irdb` for irdb, see SOURCES.md). |
 | `verified` | yes | `true` only after someone tested it on the real device. Imported profiles start `false`. |
 | `notes` | no | Free text. |
+| `also_in` | no | Other source files with the same codes that were folded into this profile instead of being added again: list of `{name, ref, license}`. |
 | `buttons` | yes (may be `{}` for A/C) | Map of button name to a **signal** (section 2). A/C profiles may use it for extra keys (light, ion, sleep...). |
 | `ac` | for `type: "ac"` | A/C description (section 4). |
 | `fan` | no | Fans from SmartIR: `{ "speeds": [...] }`, the speed names used in button names like `forward_low`. |
@@ -236,6 +237,9 @@ Each state the original remote can send is stored as one code.
   filter["ac"]["off"] = true;
   deserializeJson(doc, file, DeserializationOption::Filter(filter));
   ```
+- Flipper-IRDB A/Cs with plain keys only (`TEMP+`, `Mode`...) have
+  `engine: "table"` with an empty `table` and `modes: []`; all their keys are
+  in `buttons`. The app should show those keys like a normal remote.
 - Extra one-shot keys from the source remote (`light`, `ion`, `sleep`,
   `swing` toggle...) go in the profile's `buttons`, as raw signals.
 - Table files are 10 to 260 KB. On ESP8266 always read them with a filter;

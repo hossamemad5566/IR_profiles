@@ -1,0 +1,1 @@
+{"format":"grc-ir-index-brand","version":2,"type":"fan","brand":"TCP","count":1,"profiles":[{"id":"fan-tcp-f728","name":"TCP TCP Fan","type":"fan","brand":"TCP","model":"TCP Fan","path":"fan/tcp/fan-tcp-f728.json","size":778,"sha256":"3048af4a8b7e8ed0ef86c66a4358f0bc6b1e5997e274d999f4177774998c7a85","source":"Flipper-IRDB","license":"CC0-1.0","verified":false,"buttons":6}]}
