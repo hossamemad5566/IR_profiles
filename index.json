@@ -1,51 +1,51 @@
 {
  "format": "grc-ir-index",
  "version": 2,
- "count": 3276,
+ "count": 8268,
  "types": {
   "ac": {
-   "count": 434,
-   "brands": 143,
+   "count": 616,
+   "brands": 219,
    "index": "index/ac.json"
   },
   "audio": {
-   "count": 799,
-   "brands": 121,
+   "count": 1358,
+   "brands": 259,
    "index": "index/audio.json"
   },
   "fan": {
-   "count": 15,
-   "brands": 12,
+   "count": 178,
+   "brands": 109,
    "index": "index/fan.json"
   },
   "light": {
-   "count": 26,
-   "brands": 7,
+   "count": 196,
+   "brands": 137,
    "index": "index/light.json"
   },
   "other": {
-   "count": 1252,
-   "brands": 383,
+   "count": 3943,
+   "brands": 949,
    "index": "index/other.json"
   },
   "projector": {
-   "count": 64,
-   "brands": 29,
+   "count": 214,
+   "brands": 85,
    "index": "index/projector.json"
   },
   "settop": {
-   "count": 161,
-   "brands": 82,
+   "count": 410,
+   "brands": 212,
    "index": "index/settop.json"
   },
   "tv": {
-   "count": 203,
-   "brands": 81,
+   "count": 748,
+   "brands": 276,
    "index": "index/tv.json"
   },
   "video": {
-   "count": 322,
-   "brands": 107,
+   "count": 605,
+   "brands": 142,
    "index": "index/video.json"
   }
  },
