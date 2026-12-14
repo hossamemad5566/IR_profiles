@@ -1,0 +1,1 @@
+{"format":"grc-ir-index-brand","version":2,"type":"fan","brand":"SMC","count":1,"profiles":[{"id":"fan-smc-s1140","name":"SMC SP486","type":"fan","brand":"SMC","model":"SP486","path":"fan/smc/fan-smc-s1140.json","size":1117,"sha256":"edf06b6020551787a345c688aa04c318bd0463c76c62214701f831d8d695f0e3","source":"SmartIR","license":"MIT","verified":false,"buttons":4}]}

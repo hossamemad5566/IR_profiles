@@ -1,0 +1,1 @@
+{"format":"grc-ir-index-brand","version":2,"type":"ac","brand":"IGC","count":1,"profiles":[{"id":"ac-igc-s2200","name":"IGC RAK-12NH","type":"ac","brand":"IGC","model":"RAK-12NH","path":"ac/igc/ac-igc-s2200.json","size":121908,"sha256":"d4f0df35e64c43dbf35d62909dc6ff3f36b9d32f7f6fb5b0d9560a0b198cfcbc","source":"SmartIR","license":"MIT","verified":false,"engine":"table"}]}

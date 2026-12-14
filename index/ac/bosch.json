@@ -1,0 +1,1 @@
+{"format":"grc-ir-index-brand","version":2,"type":"ac","brand":"Bosch","count":1,"profiles":[{"id":"ac-bosch-s2740","name":"Bosch 5000i","type":"ac","brand":"Bosch","model":"5000i","path":"ac/bosch/ac-bosch-s2740.json","size":167417,"sha256":"eeaabe95212d58dd8fc3a152e0e15014c0848d52ea5bf6d48854ac05f57bbe38","source":"SmartIR","license":"MIT","verified":false,"engine":"table"}]}

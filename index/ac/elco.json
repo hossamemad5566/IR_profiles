@@ -1,0 +1,1 @@
+{"format":"grc-ir-index-brand","version":2,"type":"ac","brand":"Elco","count":1,"profiles":[{"id":"ac-elco-s3520","name":"Elco Classic","type":"ac","brand":"Elco","model":"Classic","path":"ac/elco/ac-elco-s3520.json","size":82516,"sha256":"0b3efff7263ce062231cf411ce986b3394a2bfda3b0ac35414beb824537cd9db","source":"SmartIR","license":"MIT","verified":false,"engine":"table"}]}
