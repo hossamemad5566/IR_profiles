@@ -13,19 +13,22 @@ Nothing here is tested on real hardware yet: every profile has
 
 ## What is in it
 
-3,276 profiles (generated 2026-12-14):
+8,268 profiles (generated 2026-12-14):
 
 | Type | Profiles |
 |---|---|
-| ac | 434 |
-| tv | 203 |
-| audio | 799 |
-| video (DVD, Blu-ray, VCR) | 322 |
-| settop (satellite, cable, media boxes) | 161 |
-| projector | 64 |
-| light | 26 |
-| fan | 15 |
-| other | 1,252 |
+| ac | 616 |
+| tv | 748 |
+| audio | 1,358 |
+| video (DVD, Blu-ray, VCR) | 605 |
+| settop (satellite, cable, media boxes) | 410 |
+| projector | 214 |
+| light | 196 |
+| fan | 178 |
+| other | 3,943 |
+
+Sources: SmartIR, irdb, Flipper-IRDB (all of it, 4,994 profiles) and
+IRremoteESP8266. See SOURCES.md.
 
 Counts change as the database grows; `index.json` always has the current ones.
 
@@ -87,7 +90,7 @@ licence. Details are in `SOURCES.md` and `LICENSES/`.
 | [irdb](https://github.com/probonopd/irdb) | 2,770 | Custom (`LICENSES/irdb-LICENSE.md`) | Before using it in a product: open an issue on the irdb project about the product, include its notice, and give the irdb team up to 3 free units on request. Otherwise the permission is revoked. |
 | [SmartIR](https://github.com/smartHomeHub/SmartIR) | 475 | MIT (`LICENSES/SmartIR-MIT.txt`) | Keep the copyright and licence text. |
 | [IRremoteESP8266](https://github.com/crankyoldgit/IRremoteESP8266) | 29 | LGPL-2.1 | `irac` profiles only name a protocol and model; no code is copied. |
-| [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB) | 2 | CC0-1.0 | Nothing. |
+| [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB) | 4,994 | CC0-1.0 | Nothing. |
 
 Attribution lines for an app's About screen:
 
