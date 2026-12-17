@@ -323,6 +323,14 @@ Every entry in one list (about 1 MB). For the phone app, not the ESP.
 | `buttons` | Number of buttons (not for A/C). |
 | `engine`, `protocol` | A/C only: `irac` (tiny file, IRremoteESP8266 builds the code) or `table` (big file of stored codes). |
 
+Brand folders and per-brand index files are named by the brand slug
+(lowercase, `[a-z0-9-]`). A slug that Windows reserves as a device name
+(`con`, `prn`, `aux`, `nul`, `com1`-`com9`, `lpt1`-`lpt9`) gets `-brand`
+added, so the AUX brand lives in `ac/aux-brand/` and `index/ac/aux-brand.json`.
+Find a brand by its `brand` or `slug` field, never by building the path from
+the brand name. `scripts/check_windows_paths.py` (run in CI) rejects any path
+Windows cannot check out.
+
 ### 6f. What fits on the device
 
 LittleFS is about 900 KB on the ESP32 test board (`huge_app.csv`) and 2 MB
