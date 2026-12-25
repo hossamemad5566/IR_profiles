@@ -10,7 +10,7 @@
   },
   "audio": {
    "count": 1358,
-   "brands": 259,
+   "brands": 252,
    "index": "index/audio.json"
   },
   "fan": {
@@ -20,32 +20,32 @@
   },
   "light": {
    "count": 196,
-   "brands": 137,
+   "brands": 136,
    "index": "index/light.json"
   },
   "other": {
    "count": 3943,
-   "brands": 949,
+   "brands": 940,
    "index": "index/other.json"
   },
   "projector": {
    "count": 214,
-   "brands": 85,
+   "brands": 84,
    "index": "index/projector.json"
   },
   "settop": {
    "count": 410,
-   "brands": 212,
+   "brands": 211,
    "index": "index/settop.json"
   },
   "tv": {
    "count": 748,
-   "brands": 276,
+   "brands": 275,
    "index": "index/tv.json"
   },
   "video": {
    "count": 605,
-   "brands": 142,
+   "brands": 141,
    "index": "index/video.json"
   }
  },

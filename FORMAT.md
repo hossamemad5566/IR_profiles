@@ -301,7 +301,7 @@ use the per-brand files.
 
 ### 6d. `index/all.json`
 
-Every entry in one list (about 1 MB). For the phone app, not the ESP.
+Every entry in one list (about 2.7 MB). The phone app downloads it, keeps a copy for a day and searches it itself (IR-66). The ESP reads it with a filter only for `store_search` without a type, which the app uses when the phone has no internet.
 
 ### 6e. Entry
 
@@ -322,6 +322,23 @@ Every entry in one list (about 1 MB). For the phone app, not the ESP.
 | `sha256` | Lowercase hex SHA-256 of the file bytes. Check it after downloading. |
 | `buttons` | Number of buttons (not for A/C). |
 | `engine`, `protocol` | A/C only: `irac` (tiny file, IRremoteESP8266 builds the code) or `table` (big file of stored codes). |
+| `core` | Not for A/C: how many of the 15 main keys the profile has (power, volume up/down, mute, channel up/down, ok, the 4 arrows, menu or home, back or exit, input, the numbers). Used to rank search results. |
+| `same` | Optional: the id of a profile of the same brand and type with exactly the same codes. The app shows the two as one result ("and 1 more model"). The profile itself is still complete and installable. |
+| `file_type` | `all.json` only, optional: the profile file says `other` (and its id starts with `other-`), but its model number or keys show what it is, so `type` holds that guess for search. The per-type files keep it under `other`, because the firmware looks a profile up in `index/<id prefix>.json`. |
+
+`name`, `brand` and `model` in the index are cleaned by `grc_ir.py index`
+(IR-66); the profile files are not changed:
+
+- the brand is not repeated (`Samsung Samsung TV Full` becomes `Samsung TV Full`,
+  `SonyTV 1` becomes model `TV 1`);
+- one spelling per brand (`PolkAudio` and `Polk Audio` become the more used one,
+  `SAMSUNG` becomes `Samsung`; short ones like `JVC` stay);
+- `Unknown`, `Unknown Model` and the like become an empty model.
+
+The `id` and `path` never change, so installed remotes and old apps and
+firmware keep working. `verified` is `true` only for a profile someone
+tested on a real device (set it in the profile file, then rebuild the
+index).
 
 Brand folders and per-brand index files are named by the brand slug
 (lowercase, `[a-z0-9-]`). A slug that Windows reserves as a device name
