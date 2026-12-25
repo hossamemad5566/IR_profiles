@@ -355,6 +355,7 @@ profiles/
   SOURCES.md       where the codes come from, licences, what we left out
   index.json       types (section 6a)
   index/           per-type, per-brand and full indexes (section 6)
+  ident/           code index for Find my remote (section 8)
   <type>/<brand>/<id>.json   one profile per file
   LICENSES/        licence texts and terms of imported data
 scripts/ir_profiles/grc_ir.py   converter and validator (not shipped to the ESP)
@@ -363,3 +364,77 @@ scripts/ir_profiles/grc_ir.py   converter and validator (not shipped to the ESP)
 The folders are only for people browsing the repo. On the ESP, profiles live
 flat in LittleFS as `/p/<id>.json` (firmware `PROFILE_DIR`), so copy the
 `<id>.json` files you want, without their folders.
+
+## 8. Code index for "Find my remote" (`ident/`)
+
+The phone app finds a remote from one key press: the device learns the key
+(`learn` with `save:false`), the app looks the code up here and suggests the
+profiles that have it. `scripts/ir_profiles/ident_index.py profiles`
+rebuilds the folder from `index/all.json` (same input, same files; never edit
+by hand).
+
+### 8a. Keys
+
+A code key is `PROTOCOL:bits:VALUE`, upper-case hex with no `0x` and no
+leading zeros, for example `NEC:32:20DF10EF`. The RC5 / RC5X toggle bit
+(`0x800`) and the RC6 toggle bit (`0x10000` for 20 bits, `0x8000` for 32 and
+36 bits) are cleared first, like the firmware's learn check.
+
+An address key has the same form with only the device address part of the
+code, for profiles whose exact key isn't stored:
+
+| Protocol | Address |
+|---|---|
+| NEC, SAMSUNG, LG (32 bits) | `value >> 16` |
+| SONY 12 / 15 / 20 bits | low 5 / 8 / 13 bits |
+| RC5, RC5X | `(value >> 6) & 0x1F` |
+| RC6 20 bits | `(value >> 8) & 0xFF` |
+| RC6 32 / 36 bits, JVC 16 bits | `value >> 8` |
+| PANASONIC 48 bits | `value >> 16` |
+
+Raw buttons are indexed when their timings decode as a 32-bit NEC or SAMSUNG
+frame. A/C state frames are not indexed: a learned A/C protocol that
+IRremoteESP8266 knows goes straight to `ac_set`.
+
+### 8b. Files
+
+All files are compact JSON, at most 50 KB each.
+
+`ident/meta.json`:
+
+```json
+{"format":"grc-ir-ident","version":1,"hash":"fnv1a32",
+ "code_shards":231,"addr_shards":7,"name_shards":21,"codes":50070,"addresses":1604,
+ "content":"90d01881940869e2","profiles":8268,...}
+```
+
+`ident/c<N>.json` (code shard N):
+
+```json
+{"format":"grc-ir-ident","version":1,"kind":"code","shard":12,
+ "codes":{"NEC:32:20DF10EF":[["tv-lg-s1060",["power"]],...]}}
+```
+
+`ident/a<N>.json` (address shard N, at most 300 ids per address):
+
+```json
+{"format":"grc-ir-ident","version":1,"kind":"address","shard":3,
+ "addresses":{"NEC:32:20DF":["tv-lg-s1060",...]}}
+```
+
+`ident/n<N>.json` (name shard N, to show results without the 1 MB
+`index/all.json`):
+
+```json
+{"format":"grc-ir-ident","version":1,"kind":"name","shard":5,
+ "names":{"tv-lg-s1060":["LG 42LB5500","tv","LG","tv/lg/tv-lg-s1060.json"]}}
+```
+
+The shard of a key is `fnv1a32(key) % code_shards` (or `addr_shards`, or
+`name_shards` for a profile id), with
+FNV-1a 32-bit over the key's UTF-8 bytes (offset `0x811C9DC5`, prime
+`0x01000193`). `content` changes whenever any shard changes, so the app can
+cache shards per `content`.
+
+One code can be in many brands (makers share codes), so the app shows the
+results as suggestions, never as "this is your remote".
