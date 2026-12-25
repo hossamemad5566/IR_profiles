@@ -393,7 +393,17 @@ code, for profiles whose exact key isn't stored:
 | PANASONIC 48 bits | `value >> 16` |
 
 Raw buttons are indexed when their timings decode as a 32-bit NEC or SAMSUNG
-frame. A/C state frames are not indexed: a learned A/C protocol that
+frame. Every other raw button gets the key the firmware gives a signal it
+can't decode, `UNKNOWN:0:<hash>` (for example `UNKNOWN:0:A74FC99B`):
+IRremoteESP8266's `decodeHash()`, FNV-1 (offset `0x811C9DC5`, prime
+`0x01000193`, multiply then XOR) over each duration compared with the one two
+steps later (0 if shorter than 80 %, 2 if the earlier one is shorter than 80 %
+of it, else 1). Only the first frame counts, up to the first space of 50 ms
+or more (the firmware's capture timeout), and a frame needs at least 11
+durations. The phone computes the same hash from the raw array that `learn`
+returns, so the firmware sends no extra field.
+
+A/C state frames are not indexed: a learned A/C protocol that
 IRremoteESP8266 knows goes straight to `ac_set`.
 
 ### 8b. Files
@@ -438,3 +448,14 @@ cache shards per `content`.
 
 One code can be in many brands (makers share codes), so the app shows the
 results as suggestions, never as "this is your remote".
+
+### 8c. Guided setup (IR-63)
+
+"Add remote" asks for named keys in a fixed order (TV and set-top box:
+Power, Vol+, OK; fan: Power, Speed+, Timer; A/C: one key) and matches the
+button name as well as the code, after folding names that mean the same
+(`power_on`, `on_off` -> `power`; `volume_up` -> `vol_up`; `enter`, `select`
+-> `ok`). If no profile has the key under that name, the code alone counts.
+`ident_index.py profiles --guided` measures it on the library. After a
+suggestion fails, the app lists the same brand's profiles of the chosen
+type from `index/<type>/<brand>.json`, most buttons first.
