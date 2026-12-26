@@ -9,13 +9,13 @@
    "index": "index/ac.json"
   },
   "audio": {
-   "count": 1358,
-   "brands": 252,
+   "count": 1644,
+   "brands": 266,
    "index": "index/audio.json"
   },
   "fan": {
-   "count": 178,
-   "brands": 109,
+   "count": 193,
+   "brands": 110,
    "index": "index/fan.json"
   },
   "light": {
@@ -24,13 +24,13 @@
    "index": "index/light.json"
   },
   "other": {
-   "count": 3943,
-   "brands": 940,
+   "count": 3317,
+   "brands": 916,
    "index": "index/other.json"
   },
   "projector": {
-   "count": 214,
-   "brands": 84,
+   "count": 280,
+   "brands": 89,
    "index": "index/projector.json"
   },
   "settop": {
@@ -39,13 +39,13 @@
    "index": "index/settop.json"
   },
   "tv": {
-   "count": 748,
-   "brands": 275,
+   "count": 832,
+   "brands": 276,
    "index": "index/tv.json"
   },
   "video": {
-   "count": 605,
-   "brands": 141,
+   "count": 780,
+   "brands": 166,
    "index": "index/video.json"
   }
  },

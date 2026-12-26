@@ -63,6 +63,7 @@ Rules that keep it small enough for an ESP8266:
 | `buttons` | yes (may be `{}` for A/C) | Map of button name to a **signal** (section 2). A/C profiles may use it for extra keys (light, ion, sleep...). |
 | `ac` | for `type: "ac"` | A/C description (section 4). |
 | `fan` | no | Fans from SmartIR: `{ "speeds": [...] }`, the speed names used in button names like `forward_low`. |
+| `layout` | no | Added by the app (IR-67): how it draws this remote, kept apart from the codes. `{"v":1, "p": style, "s": [[group, key...]...], "h": [hidden keys], "l": {key: label}, "i": {key: icon}, "c": {key: colour}, "b": 1}` (big keys). Up to 3 KB, written with `update`. Store and imported profiles don't have it. See `mobile-app/lib/core/key_layout.dart`. |
 
 ## 2. Signal object
 
@@ -82,7 +83,8 @@ This is the same shape the firmware's learn mode already writes
 - `value`: hex string, up to 64 bits, same as `results.value` when learning.
 - `bits`: `results.bits`.
 - `repeat` (optional, default 0): extra repeats. Imported `SONY` codes carry
-  `repeat: 2` (Sony TVs ignore a single frame).
+  `repeat: 2` (Sony TVs ignore a single frame). Without `repeat`, the
+  firmware sends `SAMSUNG` codes twice (1 extra repeat).
 - Send: `irsend.send(type, value, bits, repeat)`.
 
 ### 2b. `state` (A/C style frames captured by learning)
@@ -145,6 +147,7 @@ and is shown as an extra key.
 | Colour keys | `red`, `green`, `yellow`, `blue` |
 | Smart TV | `smart_hub`, `netflix`, `youtube`, `settings` |
 | Fan | `speed_up`, `speed_down`, `oscillate`, `timer` |
+| Receiver | `fav`, `tv_radio`, `subtitle`, `audio` (sound language or track; not `sound_mode`) |
 
 If a remote has only `power_on`/`power_off` (or only `power`), the app shows one
 power key and sends whatever exists.
@@ -324,7 +327,7 @@ Every entry in one list (about 2.7 MB). The phone app downloads it, keeps a copy
 | `engine`, `protocol` | A/C only: `irac` (tiny file, IRremoteESP8266 builds the code) or `table` (big file of stored codes). |
 | `core` | Not for A/C: how many of the 15 main keys the profile has (power, volume up/down, mute, channel up/down, ok, the 4 arrows, menu or home, back or exit, input, the numbers). Used to rank search results. |
 | `same` | Optional: the id of a profile of the same brand and type with exactly the same codes. The app shows the two as one result ("and 1 more model"). The profile itself is still complete and installable. |
-| `file_type` | `all.json` only, optional: the profile file says `other` (and its id starts with `other-`), but its model number or keys show what it is, so `type` holds that guess for search. The per-type files keep it under `other`, because the firmware looks a profile up in `index/<id prefix>.json`. |
+| `file_type` | Optional: the profile file says `other` (and its id starts with `other-`), but its model number or keys show what it is, so `type` holds that guess. Since IR-72 B38 the profile is listed under that type everywhere: `all.json`, `index/<type>.json`, its brand file and the counts in `index.json`. `index/other.json` also keeps it at the end of its `profiles`, with the same `type` and `file_type`, because the firmware looks a profile up by id in `index/<id prefix>.json`; a search by type there skips it, and the `other` counts and brand files leave it out. |
 
 `name`, `brand` and `model` in the index are cleaned by `grc_ir.py index`
 (IR-66); the profile files are not changed:
