@@ -306,6 +306,17 @@ use the per-brand files.
 
 Every entry in one list (about 2.7 MB). The phone app downloads it, keeps a copy for a day and searches it itself (IR-66). The ESP reads it with a filter only for `store_search` without a type, which the app uses when the phone has no internet.
 
+### 6d2. `index/byid/<prefix>/<xx>.json` (look up one id)
+
+Small files the firmware reads to install or update a profile by id
+(IR-72 B40). `<prefix>` is the id up to its first `-`; `<xx>` is the first
+two letters of what follows it, without the id's last `-` part
+(`other-sony-f1234` is in `index/byid/other/so.json`). Each entry has only
+`id`, `path`, `size`, `sha256`, `brand` and, for A/Cs, `engine` and
+`protocol`. The biggest is about 55 KB; `index/other.json` is 1.3 MB. The
+firmware falls back to `index/<prefix>.json` when a file or an id is
+missing, so an older index still works.
+
 ### 6e. Entry
 
 ```json
