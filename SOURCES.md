@@ -1,25 +1,25 @@
 # Where the IR codes come from
 
-Updated 2026-12-27 (LIRC remotes added, IR-07; Flipper-IRDB added 2026-12-14). Every imported profile names its source in `source` and
+Updated 2026-12-27 (LIRC remotes added, IR-07; LIRC duplicates folded by key press, IR-72 B49; Flipper-IRDB added 2026-12-14). Every imported profile names its source in `source` and
 is marked `"verified": false` until someone tests it on a real device.
 
 The owner asked for every profile that can be found, whatever the licence.
 So the database below includes data whose licence comes with conditions; they
 are listed under "What each licence asks of you".
 
-## Counts (10,243 profiles)
+## Counts (9,928 profiles)
 
 | Type | Profiles | From |
 |---|---|---|
 | ac | 616 | SmartIR 405 (`table`), Flipper-IRDB 182 (`table`), IRremoteESP8266 29 (`irac`) |
-| tv | 940 | Flipper-IRDB 547, LIRC 192, irdb 164, SmartIR 37 |
-| audio | 1,643 | irdb 782, Flipper-IRDB 559, LIRC 285, SmartIR 17 |
-| video (DVD, Blu-ray, VCR) | 908 | irdb 322, LIRC 303, Flipper-IRDB 283 |
-| settop (satellite, cable, media boxes) | 550 | Flipper-IRDB 249, irdb 160, LIRC 140, SmartIR 1 |
-| projector | 219 | Flipper-IRDB 150, irdb 64, LIRC 5 |
+| tv | 917 | Flipper-IRDB 547, LIRC 169, irdb 164, SmartIR 37 |
+| audio | 1,611 | irdb 782, Flipper-IRDB 559, LIRC 253, SmartIR 17 |
+| video (DVD, Blu-ray, VCR) | 869 | irdb 322, LIRC 264, Flipper-IRDB 283 |
+| settop (satellite, cable, media boxes) | 530 | Flipper-IRDB 249, irdb 160, LIRC 120, SmartIR 1 |
+| projector | 218 | Flipper-IRDB 150, irdb 64, LIRC 4 |
 | light | 197 | Flipper-IRDB 170, irdb 26, LIRC 1 |
 | fan | 178 | Flipper-IRDB 163, SmartIR 15 |
-| other | 4,992 | Flipper-IRDB 2,691, irdb 1,252, LIRC 1,049 (remotes whose device type the source doesn't name, plus heaters, purifiers, toys, cameras, switchers and the like) |
+| other | 4,792 | Flipper-IRDB 2,691, irdb 1,252, LIRC 849 (remotes whose device type the source doesn't name, plus heaters, purifiers, toys, cameras, switchers and the like) |
 
 ## Sources
 
@@ -29,7 +29,7 @@ are listed under "What each licence asks of you".
 | [SmartIR](https://github.com/smartHomeHub/SmartIR) | Every code file listed in its docs: 421 climate, 57 media player, 22 fan. | MIT (`LICENSES/SmartIR-MIT.txt`) |
 | [irdb](https://github.com/probonopd/irdb) (probonopd) | All 3,206 CSV files in `codes/`; 2,770 gave at least one usable button. | Custom (`LICENSES/irdb-LICENSE.md`) |
 | [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB) (owner's fork `hossamemad5566/Flipper-IRDB`, commit 677dcea, 2026-12-08) | Every `.ir` file except `_Converted_/CSV` (see below): 5,826 files, 4,994 kept as new profiles. | CC0-1.0 (`LICENSES/Flipper-IRDB-CC0-1.0.txt`) |
-| [LIRC remotes database](https://sourceforge.net/p/lirc-remotes/code/) (lirc-remotes, master 291b40f, read from the SourceForge web view on 2026-12-27) | Every `.lircd.conf` the remotes table lists: 2,764 files (4 listed files are missing in the repository). 1,975 kept as new profiles. | No licence file in the repository; LIRC itself is GPL-2.0. Marked `LicenseRef-LIRC-remotes`. |
+| [LIRC remotes database](https://sourceforge.net/p/lirc-remotes/code/) (lirc-remotes, master 291b40f, read from the SourceForge web view on 2026-12-27) | Every `.lircd.conf` the remotes table lists: 2,764 files (4 listed files are missing in the repository). 1,660 kept as new profiles (1,975 before the B49 fold). | No licence file in the repository; LIRC itself is GPL-2.0. Marked `LicenseRef-LIRC-remotes`. |
 
 ## What each licence asks of you
 
@@ -142,9 +142,18 @@ does it all (tests: `scripts/ir_profiles/test_lirc_import.py`).
 - Skipped: 224 remotes with no timings (codes for one receiver, like IRMan
   or USB-UIRT scan codes), 28 XMP / RC-MM, 3 with an unknown encoding, 14
   with no codes or missing timings, 2 files with no remote.
-- Duplicates: a LIRC remote whose codes are all already in a profile of the
-  same brand is not added; that profile lists the file in `also_in` (1,119 remotes, listed in
-  845 profiles). Ids are `<type>-<brand>-l<n>` (n = position of the file in the
+- Duplicates: a LIRC remote whose key presses are all already in a profile of
+  the same brand (any type) is not added; that profile lists the file in
+  `also_in` (1,434 remotes, listed in 1,088 profiles). Key presses are compared
+  with `grc_ir.profile_sem_codes`: raw timings that decode to NEC, SAMSUNG,
+  SONY, RC5 or Panasonic count as that protocol code (the RC5 toggle bit is
+  ignored), and other pulse-distance timings are compared by their bits.
+  A remote is folded only when the kept profile has at least as many key
+  names and isn't listed under "other" while the LIRC one has a type
+  (`lirc_import.can_fold`); otherwise both stay.
+  Before IR-72 B49 only identical stored codes counted, so 315 remotes that
+  irdb or Flipper-IRDB stored as protocol codes and LIRC as raw timings (or
+  the other way round) were added twice; `lirc_import.py fold profiles` folded them. Ids are `<type>-<brand>-l<n>` (n = position of the file in the
   sorted list, a letter added for files with several remotes).
 
 ## Left out

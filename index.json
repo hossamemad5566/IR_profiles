@@ -1,7 +1,7 @@
 {
  "format": "grc-ir-index",
  "version": 2,
- "count": 10243,
+ "count": 9928,
  "types": {
   "ac": {
    "count": 616,
@@ -9,7 +9,7 @@
    "index": "index/ac.json"
   },
   "audio": {
-   "count": 1931,
+   "count": 1899,
    "brands": 293,
    "index": "index/audio.json"
   },
@@ -24,27 +24,27 @@
    "index": "index/light.json"
   },
   "other": {
-   "count": 4364,
-   "brands": 1006,
+   "count": 4164,
+   "brands": 1003,
    "index": "index/other.json"
   },
   "projector": {
-   "count": 285,
+   "count": 284,
    "brands": 90,
    "index": "index/projector.json"
   },
   "settop": {
-   "count": 550,
+   "count": 530,
    "brands": 241,
    "index": "index/settop.json"
   },
   "tv": {
-   "count": 1024,
-   "brands": 311,
+   "count": 1001,
+   "brands": 310,
    "index": "index/tv.json"
   },
   "video": {
-   "count": 1083,
+   "count": 1044,
    "brands": 197,
    "index": "index/video.json"
   }
