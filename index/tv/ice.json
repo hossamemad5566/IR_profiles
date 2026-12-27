@@ -1,0 +1,1 @@
+{"format":"grc-ir-index-brand","version":2,"type":"tv","brand":"ICE","count":1,"profiles":[{"id":"tv-ice-l644","name":"ICE TV","type":"tv","brand":"ICE","model":"TV","path":"tv/ice/tv-ice-l644.json","size":3836,"sha256":"fa0cc034bea9f1fa1b8dc4fec472aca7b3603f265da683113eca2de677f892fe","source":"LIRC","license":"LicenseRef-LIRC-remotes","verified":false,"buttons":25,"core":5}]}

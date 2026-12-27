@@ -13,22 +13,22 @@ Nothing here is tested on real hardware yet: every profile has
 
 ## What is in it
 
-8,268 profiles (generated 2026-12-14):
+10,243 profiles (updated 2026-12-27, LIRC remotes added):
 
 | Type | Profiles |
 |---|---|
 | ac | 616 |
-| tv | 748 |
-| audio | 1,358 |
-| video (DVD, Blu-ray, VCR) | 605 |
-| settop (satellite, cable, media boxes) | 410 |
-| projector | 214 |
-| light | 196 |
+| tv | 940 |
+| audio | 1,643 |
+| video (DVD, Blu-ray, VCR) | 908 |
+| settop (satellite, cable, media boxes) | 550 |
+| projector | 219 |
+| light | 197 |
 | fan | 178 |
-| other | 3,943 |
+| other | 4,992 |
 
-Sources: SmartIR, irdb, Flipper-IRDB (all of it, 4,994 profiles) and
-IRremoteESP8266. See SOURCES.md.
+Sources: SmartIR, irdb, Flipper-IRDB (all of it, 4,994 profiles), the LIRC
+remotes database (1,975 profiles) and IRremoteESP8266. See SOURCES.md.
 
 Counts change as the database grows; `index.json` always has the current ones.
 
